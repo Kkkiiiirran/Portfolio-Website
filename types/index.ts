@@ -10,12 +10,18 @@ export interface Project {
   githubUrl?: string;
   liveUrl?: string;
   image: string;
+  /** @deprecated Prefer problemPoints */
   problem?: string;
+  /** @deprecated Prefer solutionSummary + features */
   solution?: string;
+  problemIntro?: string;
+  problemPoints: string[];
+  solutionSummary: string;
+  features: string[];
   architecture?: string;
   challenges?: string[];
   results?: string[];
-  screenshots?: string[];
+  screenshots: string[];
 }
 
 export interface Experience {

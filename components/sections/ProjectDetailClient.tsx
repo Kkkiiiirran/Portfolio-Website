@@ -3,21 +3,35 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { Project } from "@/types";
 import Reveal from "@/components/animations/Reveal";
 import GlassCard from "@/components/ui/GlassCard";
 import MagneticButton from "@/components/ui/MagneticButton";
+import ImageCarousel from "@/components/ui/ImageCarousel";
 
 interface ProjectDetailClientProps {
   project: Project;
 }
 
 export default function ProjectDetailClient({ project }: ProjectDetailClientProps) {
+  const problemPoints =
+    project.problemPoints?.length > 0
+      ? project.problemPoints
+      : project.problem
+        ? [project.problem]
+        : [];
+  const solutionSummary = project.solutionSummary || project.solution || "";
+  const features = project.features || [];
+  const screenshots =
+    project.screenshots?.length > 0
+      ? project.screenshots
+      : project.image
+        ? [project.image]
+        : [];
+
   return (
     <div className="pt-32 pb-20">
       <div className="container mx-auto px-6">
-        {/* Back Button */}
         <Reveal>
           <Link href="/projects">
             <motion.div
@@ -30,8 +44,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           </Link>
         </Reveal>
 
-        {/* Hero Section */}
-        <div className="mb-16">
+        <div className="mb-12">
           <Reveal>
             <div className="flex flex-wrap items-start justify-between gap-6 mb-8">
               <div className="flex-1 min-w-[300px]">
@@ -63,34 +76,13 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             </div>
           </Reveal>
 
-          {/* Hero Image */}
-          <Reveal delay={0.2}>
-            <div className="relative aspect-video rounded-2xl bg-gradient-to-br from-accent/20 to-purple-600/20 border border-border overflow-hidden">
-              {project.image ? (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover"
-                  sizes="100vw"
-                  priority
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <span className="text-9xl font-heading font-bold text-white/5">
-                    {project.title.charAt(0)}
-                  </span>
-                </div>
-              )}
-            </div>
+          <Reveal delay={0.15}>
+            <ImageCarousel images={screenshots} alt={project.title} />
           </Reveal>
         </div>
 
-        {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Content */}
           <div className="lg:col-span-2 space-y-12">
-            {/* Overview */}
             <Reveal>
               <GlassCard>
                 <h2 className="text-2xl font-heading font-bold mb-4">Overview</h2>
@@ -98,27 +90,53 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
               </GlassCard>
             </Reveal>
 
-            {/* Problem */}
-            {project.problem && (
+            {(project.problemIntro || problemPoints.length > 0) && (
               <Reveal>
                 <GlassCard>
                   <h2 className="text-2xl font-heading font-bold mb-4">The Problem</h2>
-                  <p className="text-text-secondary leading-relaxed">{project.problem}</p>
+                  {project.problemIntro && (
+                    <p className="text-text-secondary leading-relaxed mb-4">
+                      {project.problemIntro}
+                    </p>
+                  )}
+                  {problemPoints.length > 0 && (
+                    <ul className="space-y-3">
+                      {problemPoints.map((point, index) => (
+                        <li key={index} className="flex items-start gap-3 text-text-secondary">
+                          <span className="text-accent mt-1 shrink-0">•</span>
+                          <span className="leading-relaxed">{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </GlassCard>
               </Reveal>
             )}
 
-            {/* Solution */}
-            {project.solution && (
+            {(solutionSummary || features.length > 0) && (
               <Reveal>
                 <GlassCard>
                   <h2 className="text-2xl font-heading font-bold mb-4">The Solution</h2>
-                  <p className="text-text-secondary leading-relaxed">{project.solution}</p>
+                  {solutionSummary && (
+                    <p className="text-text-secondary leading-relaxed mb-5">{solutionSummary}</p>
+                  )}
+                  {features.length > 0 && (
+                    <>
+                      <h3 className="text-lg font-heading font-semibold mb-3">Features</h3>
+                      <ul className="space-y-3">
+                        {features.map((feature, index) => (
+                          <li key={index} className="flex items-start gap-3 text-text-secondary">
+                            <span className="text-accent mt-1 shrink-0">✓</span>
+                            <span className="leading-relaxed">{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
                 </GlassCard>
               </Reveal>
             )}
 
-            {/* Architecture */}
             {project.architecture && (
               <Reveal>
                 <GlassCard>
@@ -128,7 +146,6 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
               </Reveal>
             )}
 
-            {/* Challenges */}
             {project.challenges && project.challenges.length > 0 && (
               <Reveal>
                 <GlassCard>
@@ -145,7 +162,6 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
               </Reveal>
             )}
 
-            {/* Results */}
             {project.results && project.results.length > 0 && (
               <Reveal>
                 <GlassCard>
@@ -161,36 +177,9 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                 </GlassCard>
               </Reveal>
             )}
-
-            {/* Screenshots */}
-            {project.screenshots && project.screenshots.length > 0 && (
-              <Reveal>
-                <GlassCard>
-                  <h2 className="text-2xl font-heading font-bold mb-4">Screenshots</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {project.screenshots.map((src, index) => (
-                      <div
-                        key={src}
-                        className="relative aspect-video rounded-xl overflow-hidden border border-border bg-card-hover"
-                      >
-                        <Image
-                          src={src}
-                          alt={`${project.title} screenshot ${index + 1}`}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 100vw, 40vw"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </GlassCard>
-              </Reveal>
-            )}
           </div>
 
-          {/* Sidebar */}
           <div className="space-y-6">
-            {/* Tech Stack */}
             <Reveal delay={0.3}>
               <GlassCard>
                 <h3 className="text-xl font-heading font-bold mb-4">Tech Stack</h3>
@@ -207,7 +196,6 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
               </GlassCard>
             </Reveal>
 
-            {/* Project Info */}
             <Reveal delay={0.4}>
               <GlassCard>
                 <h3 className="text-xl font-heading font-bold mb-4">Project Info</h3>

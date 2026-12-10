@@ -22,11 +22,25 @@ export const projects: Project[] = [
     ],
     duration: "2 months",
     githubUrl: "https://github.com/Kkkiiiirran/referralOps",
-    image: "/images/projects/referralops.jpg",
-    problem:
-      "Clinics receive messy referral packets (PDF/text/fax-like scans). Staff waste time manually extracting fields and checking prior-auth / policy criteria.",
-    solution:
-      "Built an end-to-end Document AI + RAG agent: OCR/text load → structured extract → SQLite context store → hybrid search (BM25 + dense, RRF) + rerank → missing-fields checklist with human-in-the-loop review and reproducible evals.",
+    image: "/images/projects/referralops/01.png",
+    problemIntro:
+      "Referral packets arrive as PDFs, text dumps, and fax-like scans. Ops teams still read them by hand before prior-auth work can start.",
+    problemPoints: [
+      "Staff re-key patient, provider, and clinical fields from noisy multi-page packets",
+      "Prior-auth and policy checks depend on finding the right clause across fragmented docs",
+      "Pure keyword search misses paraphrases; pure vector search misses exact codes and IDs",
+      "Without regression evals, OCR and retrieval changes silently break production quality",
+    ],
+    solutionSummary:
+      "An end-to-end Document AI + RAG agent that loads packets, extracts structured fields, stores context in SQLite, retrieves with hybrid BM25 + dense search (RRF) and reranking, then produces a missing-fields / prior-auth checklist with human-in-the-loop review — backed by golden YAML suites and ClinOCR-Bench metrics.",
+    features: [
+      "OCR / text ingest for PDF and fax-style referral packets",
+      "Structured field extraction into a versioned context store",
+      "Hybrid retrieval: BM25 + dense embeddings fused with RRF, optional cross-encoder rerank",
+      "Missing-fields and prior-auth checklist with HITL approve / reject",
+      "FastAPI service API plus React ops console",
+      "Eval harness: golden suites, ClinOCR-Bench, P/R/F1, MRR, nDCG, failure mining",
+    ],
     architecture:
       "Modular Python package with agent graph, versioned prompts, retrieval (BM25 + dense hashing embeddings), optional cross-encoder rerank, FastAPI API, React UI, and golden YAML eval suites including ClinOCR-Bench integration.",
     challenges: [
@@ -40,7 +54,10 @@ export const projects: Project[] = [
       "Eval harness with ClinOCR-Bench and failure mining",
     ],
     screenshots: [
-      "/images/projects/referralops.jpg",
+      "/images/projects/referralops/01.png",
+      "/images/projects/referralops/02.png",
+      "/images/projects/referralops/03.png",
+      "/images/projects/referralops/04.png",
     ],
   },
   {
@@ -66,11 +83,26 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Kkkiiiirran/CursorCloneMini",
     liveUrl:
       "https://marketplace.visualstudio.com/items?itemName=KiranpreetKaur.coding-agent",
-    image: "/images/projects/coding-agent.jpg",
-    problem:
-      "Coding assistants either truncate repo context under token limits or apply unsafe edits without review.",
-    solution:
-      "Built an index-first LangGraph pipeline (intent → discover → incremental Chroma/Gemini RAG → retrieve → answer or gated edit) with HITL before writes and allowlisted post-edit verification (pytest / py_compile).",
+    image: "/images/projects/coding-agent/01.png",
+    problemIntro:
+      "Repo-aware coding assistants either truncate context under token limits or write files without a safe review loop.",
+    problemPoints: [
+      "Large codebases do not fit in a single prompt window",
+      "Blind file edits can break builds without human gates",
+      "Full re-indexing on every change is too slow for interactive use",
+      "Web UI and IDE extension need the same streaming agent events",
+    ],
+    solutionSummary:
+      "An index-first LangGraph pipeline (intent → discover → incremental Chroma/Gemini RAG → retrieve → answer or gated edit) with HITL before writes and allowlisted post-edit verification (pytest / py_compile), exposed over FastAPI/SSE and a VS Code Marketplace extension.",
+    features: [
+      "Incremental semantic index with Chroma + Gemini embeddings (mtime/hash upserts)",
+      "Hybrid keyword + vector retrieval over the local repo",
+      "LangGraph multi-agent flows for answer vs gated edit paths",
+      "Human approve / reject before any file write",
+      "Post-edit verification via allowlisted pytest / py_compile",
+      "FastAPI + SSE event stream for web UI and VS Code extension",
+      "Published Visual Studio Marketplace extension with SecretStorage for API keys",
+    ],
     architecture:
       "FastAPI + SSE streams index/retrieve/tool/diff/HITL events; LangGraph multi-agent graph; Chroma incremental upsert by mtime/hash; VS Code extension stores API keys in SecretStorage.",
     challenges: [
@@ -84,7 +116,8 @@ export const projects: Project[] = [
       "Gated edits with post-edit test verification",
     ],
     screenshots: [
-      "/images/projects/coding-agent.jpg",
+      "/images/projects/coding-agent/01.png",
+      "/images/projects/coding-agent/02.png",
     ],
   },
   {
@@ -108,11 +141,26 @@ export const projects: Project[] = [
     duration: "Hackathon (Dec 2026)",
     githubUrl: "https://github.com/Kkkiiiirran/Innodatasub1",
     liveUrl: "https://kkkiiiirran.github.io/Innodatasub1/",
-    image: "/images/projects/coding-benchmark.png",
-    problem:
-      "Coding-agent benchmarks often ship with no proof: tasks can leak answers, be trivially solvable, duplicate each other, or fail to grade reproducibly.",
-    solution:
-      "Built a staged factory: dual-path synthesis (spec/tests isolated from patch), local fairness gates, Docker nop/oracle validation, weak-model jury for difficulty, mutation kill-rate checks, and orthogonality/diversity reporting — then published an interactive evidence site.",
+    image: "/images/projects/coding-benchmark-factory/01.png",
+    problemIntro:
+      "Coding-agent benchmarks often ship without proof that tasks are fair, hard, diverse, and reproducibly graded.",
+    problemPoints: [
+      "Instructions or tests can leak the oracle patch",
+      "Tasks may be trivially solvable by weak models or duplicates of each other",
+      "Without Docker nop/oracle checks, grading is not reproducible",
+      "Difficulty and diversity claims lack measurable evidence",
+    ],
+    solutionSummary:
+      "A staged factory with dual-path synthesis (spec/tests isolated from the patch), local fairness gates, Docker nop/oracle validation, a weak-model jury for difficulty, mutation kill-rate checks, and orthogonality/diversity reporting — published as an interactive evidence site.",
+    features: [
+      "Dual-path synthesis keeping instruction/tests isolated from the oracle patch",
+      "Fairness, hygiene, and grounding gates before publish",
+      "Docker grading: nop must fail, oracle must pass",
+      "Weak-LLM difficulty jury with automatic deepening",
+      "AST mutation testing with kill-rate reporting",
+      "Cross-task orthogonality and Jaccard diversity fingerprints",
+      "Interactive HTML evidence report (summary.json / pipeline_run.json)",
+    ],
     architecture:
       "Python task_factory package (planner, synthesizer, gates, packager, validator, jury, mutator, diversity, report) emitting tamper-resistant Docker task bundles plus summary.json / pipeline_run.json / report.html evidence.",
     challenges: [
@@ -126,8 +174,10 @@ export const projects: Project[] = [
       "Live interactive evidence report on GitHub Pages",
     ],
     screenshots: [
-      "/images/projects/coding-benchmark-ss1.png",
-      "/images/projects/coding-benchmark-ss2.png",
+      "/images/projects/coding-benchmark-factory/01.png",
+      "/images/projects/coding-benchmark-factory/02.png",
+      "/images/projects/coding-benchmark-factory/03.png",
+      "/images/projects/coding-benchmark-factory/04.png",
     ],
   },
   {
@@ -151,11 +201,25 @@ export const projects: Project[] = [
     duration: "Hackathon (Dec 2026)",
     githubUrl: "https://github.com/Kkkiiiirran/Innodatasub2",
     liveUrl: "https://kkkiiiirran.github.io/Innodatasub2/",
-    image: "/images/projects/pipingflow.png",
-    problem:
-      "Frontier multimodal models often look capable on diagrams while failing basic visual topology — and many benchmarks cannot prove the answer without leaking it in JSON.",
-    solution:
-      "Built PipingFlow: deterministic P&ID generation + five orthogonal visual skills, zero-JSON pixel-only verification, text-only vs visual causal splits, and scored frontier/open VLM runs with HTML reports.",
+    image: "/images/projects/pipingflow-pid-visual-benchmark/01.png",
+    problemIntro:
+      "Frontier VLMs often look strong on diagrams while failing basic visual topology — and many benchmarks cannot prove the answer without leaking it in JSON.",
+    problemPoints: [
+      "Open vs closed valves, check-valve direction, and true T-junctions require pixel-level perception",
+      "Text-only shortcuts let models score without looking at the diagram",
+      "JSON side-channels can leak the ground-truth answer",
+      "Perception gaps vs graph reasoning are hard to separate without causal ablations",
+    ],
+    solutionSummary:
+      "PipingFlow generates seeded ISA-5.1 P&IDs and five orthogonal visual skills, verifies answers with a zero-JSON pixel-only witness, runs text-only vs visual causal splits, and scores frontier/open VLMs with HTML evidence reports.",
+    features: [
+      "Deterministic synthetic P&ID generation (ISA-5.1 style)",
+      "Five orthogonal visual skills: valves, check direction, T-junctions, routing, ablations",
+      "Pixel-only witness independent of model output / JSON",
+      "Causal C0/C1/C3 ablations and counterfactual twins",
+      "Text-only baseline that must fail when vision is required",
+      "Frontier and open VLM scoring with live HTML reports",
+    ],
     architecture:
       "gen/ (schema, layout, NetworkX solvers, renderer) → validate/ (pixel witness, mutation self-test, audit) → factory/export → eval/ (scoring, baselines, HTML report, RedLite adapter).",
     challenges: [
@@ -169,8 +233,11 @@ export const projects: Project[] = [
       "Live product/report site on GitHub Pages",
     ],
     screenshots: [
-      "/images/projects/pipingflow-ss1.png",
-      "/images/projects/pipingflow-ss2.png",
+      "/images/projects/pipingflow-pid-visual-benchmark/01.png",
+      "/images/projects/pipingflow-pid-visual-benchmark/02.png",
+      "/images/projects/pipingflow-pid-visual-benchmark/03.png",
+      "/images/projects/pipingflow-pid-visual-benchmark/04.png",
+      "/images/projects/pipingflow-pid-visual-benchmark/05.png",
     ],
   },
   {
@@ -192,11 +259,24 @@ export const projects: Project[] = [
     ],
     duration: "1 month",
     githubUrl: "https://github.com/Kkkiiiirran/Text-Recognition-and-Translation",
-    image: "/images/projects/ocr.png",
-    problem:
-      "Scanned documents in Indic and other languages need OCR, translation, and usable answers — not raw image pixels.",
-    solution:
-      "Combined multilingual Tesseract OCR with Gemini LLM sessions that translate and respond over extracted text while preserving formatting and emitting only the translated content.",
+    image: "/images/projects/multilingual-ocr-translation/01.png",
+    problemIntro:
+      "Scanned documents in Indic and other languages need usable text, translation, and answers — not raw image pixels.",
+    problemPoints: [
+      "Multi-language scans (Hindi, Gujarati, Bengali, and more) break single-language OCR setups",
+      "Raw OCR output still needs translation and Q&A for non-native readers",
+      "LLMs often add commentary instead of returning clean translations",
+      "Mixed-language fragments in one page confuse naïve pipelines",
+    ],
+    solutionSummary:
+      "A Streamlit app that runs multilingual Tesseract OCR, then Gemini chat sessions that translate or answer over the extracted text under strict formatting rules — an image → OCR → LLM pipeline with downloadable results.",
+    features: [
+      "Multi-image upload with language pickers in Streamlit",
+      "pytesseract OCR for Hindi, English, French, Gujarati, Bengali, Spanish",
+      "Gemini GenerativeModel chat with strict translation-only rules",
+      "Q&A over extracted document text",
+      "Downloadable translation outputs from the UI",
+    ],
     architecture:
       "Streamlit frontend for multi-image upload and language pickers; pytesseract with custom tessdata packs; Gemini GenerativeModel chat history enforcing translation rules.",
     challenges: [
@@ -210,7 +290,8 @@ export const projects: Project[] = [
       "Downloadable translation results from the UI",
     ],
     screenshots: [
-      "/images/projects/ocr.png",
+      "/images/projects/multilingual-ocr-translation/01.png",
+      "/images/projects/multilingual-ocr-translation/02.png",
     ],
   },
   {
@@ -233,11 +314,25 @@ export const projects: Project[] = [
     ],
     duration: "1 month",
     githubUrl: "https://github.com/Kkkiiiirran/movielens-hybrid-recommender",
-    image: "/images/projects/movielens.png",
-    problem:
-      "Pure collaborative or content-based recommenders underperform alone on sparse user–item data.",
-    solution:
-      "Blended SVD collaborative filtering with TF-IDF content similarity; tuned hybrid weights via grid search; measured ranking quality with standard offline metrics.",
+    image: "/images/projects/movielens-hybrid-recommender/01.png",
+    problemIntro:
+      "Pure collaborative or content-based recommenders underperform alone on sparse user–item data like MovieLens 100K.",
+    problemPoints: [
+      "Sparse ratings leave collaborative filters cold on unseen pairs",
+      "Content-only models ignore community preference signals",
+      "Hybrid weights need validation without overfitting a single split",
+      "Research notebooks rarely ship as a usable recommendation service",
+    ],
+    solutionSummary:
+      "A hybrid of SVD collaborative filtering and TF-IDF content similarity with grid-searched blend weights, offline ranking metrics (RMSE, MAE, Precision@k, Recall@k), and a lightweight API/web app that serves recommendations.",
+    features: [
+      "SVD collaborative filtering on MovieLens 100K",
+      "TF-IDF / cosine content similarity over movie metadata",
+      "Grid search over hybrid blend weights",
+      "Offline evals: RMSE, MAE, Precision@k, Recall@k",
+      "Research notebook + report for reproducibility",
+      "Serveable recommendation API and simple web frontend",
+    ],
     architecture:
       "Notebook-driven experimentation plus a lightweight backend that serves hybrid recommendations to a simple web frontend.",
     challenges: [
@@ -251,8 +346,12 @@ export const projects: Project[] = [
       "Serveable recommendation API/web app",
     ],
     screenshots: [
-      "/images/projects/movielens-ss1.png",
-      "/images/projects/movielens-ss2.png",
+      "/images/projects/movielens-hybrid-recommender/01.png",
+      "/images/projects/movielens-hybrid-recommender/02.png",
+      "/images/projects/movielens-hybrid-recommender/03.png",
+      "/images/projects/movielens-hybrid-recommender/04.png",
+      "/images/projects/movielens-hybrid-recommender/05.png",
+      "/images/projects/movielens-hybrid-recommender/06.png",
     ],
   },
   {
@@ -267,11 +366,24 @@ export const projects: Project[] = [
     duration: "3 months",
     githubUrl: "https://github.com/Kkkiiiirran/contextual-trpc",
     liveUrl: "https://github.com/Kkkiiiirran/contextual-trpc#examples",
-    image: "/images/projects/contetualtrpc.png",
-    problem:
-      "Backend systems lack request-level visibility, making it difficult to trace and audit API calls across distributed architectures.",
-    solution:
-      "Built a TypeScript-based observability library that integrates seamlessly with tRPC to provide comprehensive request tracing, context propagation, and audit logging.",
+    image: "/images/projects/contextual-trpc/01.png",
+    problemIntro:
+      "Backend APIs often lack request-level visibility, which makes tracing and auditing hard across procedures.",
+    problemPoints: [
+      "Distributed or multi-procedure calls lose request context",
+      "Ad-hoc logging is not type-safe or consistently structured",
+      "Audit trails need timing and error metadata without heavy runtime cost",
+      "Libraries must drop into existing tRPC apps without rewrite",
+    ],
+    solutionSummary:
+      "A TypeScript observability library for tRPC that injects context, traces requests, and records structured audit logs through middleware — with examples for modern API stacks.",
+    features: [
+      "tRPC middleware for context injection and request tracking",
+      "Structured logging with execution timing and error tracking",
+      "Type-safe context propagation across procedures",
+      "Low-overhead design aimed at production APIs",
+      "Open-source package with documented examples",
+    ],
     architecture:
       "Built on top of tRPC with middleware architecture, enabling context injection and request tracking across the entire API lifecycle.",
     challenges: [
@@ -284,9 +396,7 @@ export const projects: Project[] = [
       "Enabled comprehensive auditability",
       "Open-sourced with detailed examples",
     ],
-    screenshots: [
-      "/images/projects/contetualtrpc.png",
-    ],
+    screenshots: ["/images/projects/contextual-trpc/01.png"],
   },
   {
     id: "8",
@@ -300,11 +410,25 @@ export const projects: Project[] = [
     duration: "2 months",
     githubUrl: "https://github.com/Kkkiiiirran/AI-FITNESS-TRAINER",
     liveUrl: "https://ai-fitness-trainer-tau.vercel.app",
-    image: "/images/projects/aifitness.png",
-    problem:
-      "Traditional fitness apps lack real-time feedback on posture and form, making it difficult for users to exercise correctly without a personal trainer.",
-    solution:
-      "Built a browser-based fitness trainer using MediaPipe Pose for real-time pose detection, React + TypeScript for the UI, and Google Gemini API to provide intelligent exercise guidance and form correction.",
+    image: "/images/projects/ai-fitness-trainer/01.png",
+    problemIntro:
+      "Most fitness apps track workouts after the fact — they do not correct posture while you move.",
+    problemPoints: [
+      "Users cannot see form mistakes without a trainer in the room",
+      "Rep counting and posture feedback need real-time, on-device vision",
+      "Generic tips are not tied to the exercise the camera sees",
+      "Desktop/mobile browsers need usable FPS without a native app",
+    ],
+    solutionSummary:
+      "A browser fitness trainer that runs MediaPipe Pose client-side for live skeleton tracking, counts reps, and uses Gemini for exercise-aware coaching — deployed as a React + TypeScript web app.",
+    features: [
+      "Real-time MediaPipe Pose tracking in the browser",
+      "Rep counting and form feedback during workouts",
+      "Gemini-powered coaching and exercise guidance",
+      "Exercise library with guided instructions",
+      "React + TypeScript UI with live webcam session",
+      "Deployed on Vercel for instant access",
+    ],
     architecture:
       "Client-side architecture with MediaPipe running in the browser for real-time pose estimation, integrated with Gemini API for intelligent coaching feedback.",
     challenges: [
@@ -318,7 +442,9 @@ export const projects: Project[] = [
       "Deployed as accessible web application",
     ],
     screenshots: [
-      "/images/projects/aifitness.png",
+      "/images/projects/ai-fitness-trainer/01.png",
+      "/images/projects/ai-fitness-trainer/02.png",
+      "/images/projects/ai-fitness-trainer/03.png",
     ],
   },
   {
@@ -332,11 +458,24 @@ export const projects: Project[] = [
     stack: ["Python", "DistilBERT", "Logistic Regression", "Google Gemini API", "NLP", "FastAPI"],
     duration: "2 months",
     githubUrl: "https://github.com/Kkkiiiirran/Semantic-Analysis-and-Review-Assistant-App",
-    image: "/images/projects/semantic-analysis.jpg",
-    problem:
-      "Large-scale user feedback analysis is time-consuming and requires significant manual effort to categorize and respond to user comments effectively.",
-    solution:
-      "Developed an AI-powered NLP system using DistilBERT for semantic understanding, Logistic Regression for classification, and Google Gemini API to generate context-aware, empathetic responses to user feedback.",
+    image: "/images/projects/semantic-analysis-support-assistant/01.png",
+    problemIntro:
+      "Large feedback streams are slow to triage manually, and canned replies rarely match the user’s tone.",
+    problemPoints: [
+      "Support teams drown in unstructured reviews and comments",
+      "Sentiment and topic labels are inconsistent without a model",
+      "Generic auto-replies feel tone-deaf on negative feedback",
+      "Batch analysis needs an API, not just a notebook",
+    ],
+    solutionSummary:
+      "An NLP pipeline that embeds feedback with DistilBERT, classifies sentiment with logistic regression, and drafts empathetic replies via Gemini — served through a FastAPI backend for scale.",
+    features: [
+      "DistilBERT embeddings for semantic understanding of feedback",
+      "Logistic Regression sentiment / category classification",
+      "Gemini-generated context-aware, empathetic responses",
+      "Batch processing for large feedback corpora",
+      "FastAPI backend for inference and response generation",
+    ],
     architecture:
       "Python-based ML pipeline with DistilBERT embeddings, scikit-learn classification, and Gemini API integration for response generation. Deployed via FastAPI backend.",
     challenges: [
@@ -350,9 +489,10 @@ export const projects: Project[] = [
       "Reduced response time by 75%",
     ],
     screenshots: [
-      "/images/projects/semantic-analysis.jpg",
+      "/images/projects/semantic-analysis-support-assistant/01.png",
+      "/images/projects/semantic-analysis-support-assistant/02.png",
     ],
-  }
+  },
 ];
 
 export const experiences: Experience[] = [
