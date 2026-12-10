@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { Project } from "@/types";
 import Link from "next/link";
+import Image from "next/image";
 
 interface ProjectCardProps {
   project: Project;
@@ -19,21 +20,35 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -8 }}
     >
-      {/* Image Placeholder */}
+      {/* Project image */}
       <Link href={`/projects/${project.slug}`}>
         <div className="relative h-64 bg-gradient-to-br from-purple-900/20 to-blue-900/20 overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(124,58,237,0.1),transparent_50%)]" />
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-br from-accent/20 to-transparent"
-            initial={{ scale: 1 }}
-            whileHover={{ scale: 1.1 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-6xl font-heading font-bold text-white/5">
-              {project.title.charAt(0)}
-            </span>
-          </div>
+          {project.image ? (
+            <motion.div
+              className="absolute inset-0"
+              initial={{ scale: 1 }}
+              whileHover={{ scale: 1.08 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            </motion.div>
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(124,58,237,0.1),transparent_50%)]" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-6xl font-heading font-bold text-white/5">
+                  {project.title.charAt(0)}
+                </span>
+              </div>
+            </>
+          )}
         </div>
       </Link>
 

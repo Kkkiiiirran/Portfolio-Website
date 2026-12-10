@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Project } from "@/types";
 import Reveal from "@/components/animations/Reveal";
 import GlassCard from "@/components/ui/GlassCard";
@@ -62,14 +63,25 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             </div>
           </Reveal>
 
-          {/* Hero Image Placeholder */}
+          {/* Hero Image */}
           <Reveal delay={0.2}>
-            <div className="aspect-video rounded-2xl bg-gradient-to-br from-accent/20 to-purple-600/20 border border-border overflow-hidden">
-              <div className="w-full h-full flex items-center justify-center">
-                <span className="text-9xl font-heading font-bold text-white/5">
-                  {project.title.charAt(0)}
-                </span>
-              </div>
+            <div className="relative aspect-video rounded-2xl bg-gradient-to-br from-accent/20 to-purple-600/20 border border-border overflow-hidden">
+              {project.image ? (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="text-9xl font-heading font-bold text-white/5">
+                    {project.title.charAt(0)}
+                  </span>
+                </div>
+              )}
             </div>
           </Reveal>
         </div>
@@ -146,6 +158,31 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                       </li>
                     ))}
                   </ul>
+                </GlassCard>
+              </Reveal>
+            )}
+
+            {/* Screenshots */}
+            {project.screenshots && project.screenshots.length > 0 && (
+              <Reveal>
+                <GlassCard>
+                  <h2 className="text-2xl font-heading font-bold mb-4">Screenshots</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {project.screenshots.map((src, index) => (
+                      <div
+                        key={src}
+                        className="relative aspect-video rounded-xl overflow-hidden border border-border bg-card-hover"
+                      >
+                        <Image
+                          src={src}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 40vw"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </GlassCard>
               </Reveal>
             )}
