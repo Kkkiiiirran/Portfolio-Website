@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { Project } from "@/types";
 import Reveal from "@/components/animations/Reveal";
 import GlassCard from "@/components/ui/GlassCard";
@@ -15,7 +16,7 @@ interface ProjectDetailClientProps {
 export default function ProjectDetailClient({ project }: ProjectDetailClientProps) {
   return (
     <div className="pt-32 pb-20">
-      <div className="w-full max-w-6xl mx-auto px-6 sm:px-8 md:px-10 lg:px-14 xl:px-16">
+      <div className="container mx-auto px-6">
         {/* Back Button */}
         <Reveal>
           <Link href="/projects">
@@ -40,10 +41,10 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                   </span>
                   <span className="text-text-secondary text-sm">{project.duration}</span>
                 </div>
-                <h1 className="page-title">
+                <h1 className="text-4xl md:text-6xl font-heading font-bold gradient-text mb-4">
                   {project.title}
                 </h1>
-                <p className="page-subtitle mx-0 max-w-2xl">{project.description}</p>
+                <p className="text-xl text-text-secondary">{project.description}</p>
               </div>
               <div className="flex gap-3">
                 {project.githubUrl && (
@@ -62,14 +63,17 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
             </div>
           </Reveal>
 
-          {/* Hero Image Placeholder */}
+          {/* Hero Image */}
           <Reveal delay={0.2}>
-            <div className="media-frame max-w-4xl mx-auto">
+            <div className="relative aspect-video rounded-2xl bg-gradient-to-br from-accent/20 to-purple-600/20 border border-border overflow-hidden">
               {project.image ? (
-                <img
+                <Image
                   src={project.image}
-                  alt={`${project.title} preview`}
-                  className="h-full w-full object-cover"
+                  alt={project.title}
+                  fill
+                  className="object-cover"
+                  sizes="100vw"
+                  priority
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
@@ -154,6 +158,31 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                       </li>
                     ))}
                   </ul>
+                </GlassCard>
+              </Reveal>
+            )}
+
+            {/* Screenshots */}
+            {project.screenshots && project.screenshots.length > 0 && (
+              <Reveal>
+                <GlassCard>
+                  <h2 className="text-2xl font-heading font-bold mb-4">Screenshots</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {project.screenshots.map((src, index) => (
+                      <div
+                        key={src}
+                        className="relative aspect-video rounded-xl overflow-hidden border border-border bg-card-hover"
+                      >
+                        <Image
+                          src={src}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 40vw"
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </GlassCard>
               </Reveal>
             )}
