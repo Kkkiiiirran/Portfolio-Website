@@ -72,7 +72,7 @@ export default function ImageCarousel({ images, alt }: ImageCarouselProps) {
               src={slides[index]}
               alt={`${alt} — screenshot ${index + 1}`}
               fill
-              className="object-contain bg-black/40"
+              className="object-cover bg-black/40"
               sizes="100vw"
               priority={index === 0}
             />
