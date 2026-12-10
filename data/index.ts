@@ -22,7 +22,7 @@ export const projects: Project[] = [
     ],
     duration: "2 months",
     githubUrl: "https://github.com/Kkkiiiirran/referralOps",
-    image: "/projects/referralops.jpg",
+    image: "/images/projects/referralops.jpg",
     problem:
       "Clinics receive messy referral packets (PDF/text/fax-like scans). Staff waste time manually extracting fields and checking prior-auth / policy criteria.",
     solution:
@@ -40,8 +40,7 @@ export const projects: Project[] = [
       "Eval harness with ClinOCR-Bench and failure mining",
     ],
     screenshots: [
-      "/screenshots/referralops-1.jpg",
-      "/screenshots/referralops-2.jpg",
+      "/images/projects/referralops.jpg",
     ],
   },
   {
@@ -67,7 +66,7 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/Kkkiiiirran/CursorCloneMini",
     liveUrl:
       "https://marketplace.visualstudio.com/items?itemName=KiranpreetKaur.coding-agent",
-    image: "/projects/coding-agent.jpg",
+    image: "/images/projects/coding-agent.jpg",
     problem:
       "Coding assistants either truncate repo context under token limits or apply unsafe edits without review.",
     solution:
@@ -85,8 +84,7 @@ export const projects: Project[] = [
       "Gated edits with post-edit test verification",
     ],
     screenshots: [
-      "/screenshots/coding-agent-1.jpg",
-      "/screenshots/coding-agent-2.jpg",
+      "/images/projects/coding-agent.jpg",
     ],
   },
   {
@@ -110,7 +108,7 @@ export const projects: Project[] = [
     duration: "Hackathon (Dec 2026)",
     githubUrl: "https://github.com/Kkkiiiirran/Innodatasub1",
     liveUrl: "https://kkkiiiirran.github.io/Innodatasub1/",
-    image: "/projects/innodata-harbor.jpg",
+    image: "/images/projects/coding-benchmark.png",
     problem:
       "Coding-agent benchmarks often ship with no proof: tasks can leak answers, be trivially solvable, duplicate each other, or fail to grade reproducibly.",
     solution:
@@ -128,8 +126,8 @@ export const projects: Project[] = [
       "Live interactive evidence report on GitHub Pages",
     ],
     screenshots: [
-      "/screenshots/innodata-harbor-1.jpg",
-      "/screenshots/innodata-harbor-2.jpg",
+      "/images/projects/coding-benchmark-ss1.png",
+      "/images/projects/coding-benchmark-ss2.png",
     ],
   },
   {
@@ -153,7 +151,7 @@ export const projects: Project[] = [
     duration: "Hackathon (Dec 2026)",
     githubUrl: "https://github.com/Kkkiiiirran/Innodatasub2",
     liveUrl: "https://kkkiiiirran.github.io/Innodatasub2/",
-    image: "/projects/innodata-visual.jpg",
+    image: "/images/projects/pipingflow.png",
     problem:
       "Frontier multimodal models often look capable on diagrams while failing basic visual topology — and many benchmarks cannot prove the answer without leaking it in JSON.",
     solution:
@@ -171,8 +169,8 @@ export const projects: Project[] = [
       "Live product/report site on GitHub Pages",
     ],
     screenshots: [
-      "/screenshots/innodata-visual-1.jpg",
-      "/screenshots/innodata-visual-2.jpg",
+      "/images/projects/pipingflow-ss1.png",
+      "/images/projects/pipingflow-ss2.png",
     ],
   },
   {
@@ -194,7 +192,7 @@ export const projects: Project[] = [
     ],
     duration: "1 month",
     githubUrl: "https://github.com/Kkkiiiirran/Text-Recognition-and-Translation",
-    image: "/projects/ocr-translation.jpg",
+    image: "/images/projects/ocr.png",
     problem:
       "Scanned documents in Indic and other languages need OCR, translation, and usable answers — not raw image pixels.",
     solution:
@@ -212,8 +210,7 @@ export const projects: Project[] = [
       "Downloadable translation results from the UI",
     ],
     screenshots: [
-      "/screenshots/ocr-1.jpg",
-      "/screenshots/ocr-2.jpg",
+      "/images/projects/ocr.png",
     ],
   },
   {
@@ -236,7 +233,7 @@ export const projects: Project[] = [
     ],
     duration: "1 month",
     githubUrl: "https://github.com/Kkkiiiirran/movielens-hybrid-recommender",
-    image: "/projects/movielens.jpg",
+    image: "/images/projects/movielens.png",
     problem:
       "Pure collaborative or content-based recommenders underperform alone on sparse user–item data.",
     solution:
@@ -254,8 +251,8 @@ export const projects: Project[] = [
       "Serveable recommendation API/web app",
     ],
     screenshots: [
-      "/screenshots/movielens-1.jpg",
-      "/screenshots/movielens-2.jpg",
+      "/images/projects/movielens-ss1.png",
+      "/images/projects/movielens-ss2.png",
     ],
   },
   {
@@ -270,7 +267,7 @@ export const projects: Project[] = [
     duration: "3 months",
     githubUrl: "https://github.com/Kkkiiiirran/contextual-trpc",
     liveUrl: "https://github.com/Kkkiiiirran/contextual-trpc#examples",
-    image: "/projects/contextual-trpc.jpg",
+    image: "/images/projects/contetualtrpc.png",
     problem:
       "Backend systems lack request-level visibility, making it difficult to trace and audit API calls across distributed architectures.",
     solution:
@@ -287,7 +284,9 @@ export const projects: Project[] = [
       "Enabled comprehensive auditability",
       "Open-sourced with detailed examples",
     ],
-    screenshots: ["/screenshots/trpc-1.jpg", "/screenshots/trpc-2.jpg"],
+    screenshots: [
+      "/images/projects/contetualtrpc.png",
+    ],
   },
   {
     id: "8",
@@ -301,7 +300,7 @@ export const projects: Project[] = [
     duration: "2 months",
     githubUrl: "https://github.com/Kkkiiiirran/AI-FITNESS-TRAINER",
     liveUrl: "https://ai-fitness-trainer-tau.vercel.app",
-    image: "/projects/ai-fitness.jpg",
+    image: "/images/projects/aifitness.png",
     problem:
       "Traditional fitness apps lack real-time feedback on posture and form, making it difficult for users to exercise correctly without a personal trainer.",
     solution:
@@ -319,9 +318,7 @@ export const projects: Project[] = [
       "Deployed as accessible web application",
     ],
     screenshots: [
-      "/screenshots/fitness-1.jpg",
-      "/screenshots/fitness-2.jpg",
-      "/screenshots/fitness-3.jpg",
+      "/images/projects/aifitness.png",
     ],
   },
   {
@@ -335,7 +332,7 @@ export const projects: Project[] = [
     stack: ["Python", "DistilBERT", "Logistic Regression", "Google Gemini API", "NLP", "FastAPI"],
     duration: "2 months",
     githubUrl: "https://github.com/Kkkiiiirran/Semantic-Analysis-and-Review-Assistant-App",
-    image: "/projects/semantic-analysis.jpg",
+    image: "/images/projects/semantic-analysis.jpg",
     problem:
       "Large-scale user feedback analysis is time-consuming and requires significant manual effort to categorize and respond to user comments effectively.",
     solution:
@@ -352,7 +349,9 @@ export const projects: Project[] = [
       "Automated large-scale feedback processing",
       "Reduced response time by 75%",
     ],
-    screenshots: ["/screenshots/semantic-1.jpg", "/screenshots/semantic-2.jpg"],
+    screenshots: [
+      "/images/projects/semantic-analysis.jpg",
+    ],
   }
 ];
 
